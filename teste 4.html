@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Espelho - Ecossistema ANAC 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; overflow: hidden; color: #1e293b; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .loader {
+            border: 3px solid #f3f3f3; border-top: 3px solid #3b82f6; border-radius: 50%;
+            width: 20px; height: 20px; animation: spin 1s linear infinite; display: inline-block; vertical-align: middle;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .view-section { display: none; height: calc(100vh - 64px); animation: fadeIn 0.3s ease-in-out; }
+        .view-section.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="h-screen flex flex-col text-slate-800">
+
+    <!-- HEADER GLOBAL (Padrão ANAC 1) -->
+    <header class="bg-white border-b border-slate-200 shadow-sm z-50 flex-none h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-600 text-white p-2 rounded-lg shadow-md">
+                <i class="fa-solid fa-plane-circle-check text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold text-slate-900 leading-tight">Sistema Espelho</h1>
+                <p class="text-xs text-slate-500 font-medium">Compliance na Origem - CRDD / ANAC</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span id="badge-context" class="text-sm font-medium bg-slate-100 text-slate-600 px-3 py-1 rounded-full border border-slate-200 flex items-center">
+                <i class="fa-solid fa-globe mr-2 text-slate-400"></i>
+                <span id="role-label">Portal do Cidadão</span>
+            </span>
+            <div class="flex flex-col text-right border-l border-slate-200 pl-4">
+                <span class="text-sm font-semibold" id="top-name">Acesso Público</span>
+                <span class="text-xs text-slate-500" id="top-crdd">Gov.br</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 relative overflow-hidden bg-[#f8fafc]">
+
+        <!-- ========================================== -->
+        <!-- VIEW 1: VITRINE DE FACILITADORES           -->
+        <!-- ========================================== -->
+        <section id="view-vitrine" class="view-section active flex-col p-8 overflow-y-auto custom-scrollbar">
+            <div class="max-w-6xl mx-auto w-full mt-4">
+                <div class="mb-10 text-center">
+                    <h2 class="text-3xl font-bold text-slate-800">Vitrine de Facilitadores de Conformidade</h2>
+                    <p class="text-slate-500 mt-2 text-sm">Escolha um profissional credenciado pelo CRDD para realizar sua auditoria técnica e injeção no SACI.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Facilitador 1 -->
+                    <div onclick="selectFacilitador('João Silva', 'CRDD-DF 0154')" class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-blue-400 transition-all cursor-pointer group text-center">
+                        <img src="https://ui-avatars.com/api/?name=Joao+Silva&background=0D8ABC&color=fff" class="w-20 h-20 rounded-full mx-auto mb-4 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-blue-600">João Silva</h3>
+                        <p class="text-xs font-mono text-slate-500 mb-4">CRDD-DF 0154</p>
+                        <div class="flex flex-wrap justify-center gap-1 mb-6">
+                            <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded font-semibold">RAB</span>
+                            <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded font-semibold">Oficinas 145</span>
+                            <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded font-semibold">Táxi Aéreo</span>
+                        </div>
+                        <button class="w-full bg-slate-800 text-white font-bold py-2.5 rounded-lg text-sm group-hover:bg-blue-600 transition-colors">Contratar</button>
+                    </div>
+                    <!-- Facilitador 2 -->
+                    <div onclick="selectFacilitador('Maria Souza', 'CRDD-GO 0892')" class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-blue-400 transition-all cursor-pointer group text-center">
+                        <img src="https://ui-avatars.com/api/?name=Maria+Souza&background=10B981&color=fff" class="w-20 h-20 rounded-full mx-auto mb-4 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-blue-600">Maria Souza</h3>
+                        <p class="text-xs font-mono text-slate-500 mb-4">CRDD-GO 0892</p>
+                        <div class="flex flex-wrap justify-center gap-1 mb-6">
+                            <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded font-semibold">PPA / PCA</span>
+                            <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded font-semibold">Drones</span>
+                            <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded font-semibold">Revalidação</span>
+                        </div>
+                        <button class="w-full bg-slate-800 text-white font-bold py-2.5 rounded-lg text-sm group-hover:bg-blue-600 transition-colors">Contratar</button>
+                    </div>
+                    <!-- Facilitador 3 -->
+                    <div onclick="selectFacilitador('Carlos Mendes', 'CRDD-DF 0421')" class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-blue-400 transition-all cursor-pointer group text-center">
+                        <img src="https://ui-avatars.com/api/?name=Carlos+Mendes&background=F59E0B&color=fff" class="w-20 h-20 rounded-full mx-auto mb-4 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-blue-600">Carlos Mendes</h3>
+                        <p class="text-xs font-mono text-slate-500 mb-4">CRDD-DF 0421</p>
+                        <div class="flex flex-wrap justify-center gap-1 mb-6">
+                            <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded font-semibold">ATPL / PLA</span>
+                            <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded font-semibold">Transferências</span>
+                            <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded font-semibold">Mecânicos</span>
+                        </div>
+                        <button class="w-full bg-slate-800 text-white font-bold py-2.5 rounded-lg text-sm group-hover:bg-blue-600 transition-colors">Contratar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 2: SMART CONTRACT (CONTRATAÇÃO)       -->
+        <!-- ========================================== -->
+        <section id="view-contract" class="view-section h-full flex-col p-8 overflow-y-auto custom-scrollbar">
+            <div class="max-w-5xl mx-auto w-full grid grid-cols-2 gap-6 mt-4">
+                <!-- Formulário -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 flex flex-col">
+                    <h2 class="text-lg font-bold text-slate-800 mb-6 border-b pb-2 flex items-center gap-2"><i class="fa-solid fa-file-contract text-blue-600"></i> Contratação de Serviço ANAC</h2>
+                    <div class="space-y-4 flex-1">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Selecione o Serviço</label>
+                            <select id="sel-service" onchange="updateContract()" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500 bg-slate-50">
+                                <option value="1">1. Registro de Aeronave (RAB)</option>
+                                <option value="2">2. Concessão Piloto Privado (PPA)</option>
+                                <option value="3">3. Habilitação de Mecânico (MMA)</option>
+                                <option value="4">4. Concessão Piloto Comercial (PCA)</option>
+                                <option value="5">5. Revalidação Anual de Licença</option>
+                                <option value="6">6. Autorização Drone Comercial (>250g)</option>
+                                <option value="7">7. Certificação Oficina (RBAC 145)</option>
+                                <option value="8">8. Transferência de Propriedade</option>
+                                <option value="9">9. Autorização Táxi Aéreo (135)</option>
+                                <option value="10">10. Piloto de Linha Aérea (PLA)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Nome do Titular / Operador</label>
+                            <input type="text" id="ipt-client" value="Comandante Roberto Alencar" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mt-2">
+                            <div class="bg-blue-50 border border-blue-100 p-4 rounded-lg">
+                                <p class="text-xs text-blue-600 font-semibold mb-1">Honorários Facilitador</p>
+                                <p id="lbl-price" class="text-lg font-bold text-blue-800">R$ 6.500,00</p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg text-center">
+                                <p class="text-xs text-slate-500 font-semibold mb-1">Fila de Atendimento</p>
+                                <p class="text-sm font-bold text-emerald-600"><i class="fa-solid fa-bolt"></i> Prioritária</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="signGovBr()" class="w-full mt-6 bg-slate-800 hover:bg-slate-900 text-white font-bold py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" class="h-4"> Assinar Eletronicamente
+                    </button>
+                </div>
+
+                <!-- Preview Procuração -->
+                <div class="flex flex-col gap-4 relative">
+                    <div id="loader-sign" class="hidden absolute inset-0 bg-white/90 z-20 flex flex-col items-center justify-center text-center rounded-xl border border-slate-200 shadow-sm">
+                        <div class="loader mb-4"></div>
+                        <p class="font-bold text-blue-600">Autenticando Gov.br e selando documentos...</p>
+                    </div>
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 flex-1 flex flex-col">
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider text-center border-b pb-3 mb-4">Minuta: Procuração ANAC/SEI</h3>
+                        <div class="flex-1 text-xs text-slate-600 leading-relaxed font-serif text-justify space-y-4 px-2">
+                            <p>Pelo presente instrumento, <strong id="doc-cli" class="text-slate-800 underline">---</strong>, outorga ao Facilitador de Conformidade <strong class="doc-fac text-blue-600">---</strong> plenos poderes para representação administrativa perante a ANAC.</p>
+                            <p><strong>Uso de Sistema:</strong> Injeção de dados mandatória via <strong>SISTEMA ESPELHO</strong> para auditoria técnica prévia (Dry-Run), visando o saneamento de erros antes do protocolo oficial no SACI.</p>
+                            <p><strong>Serviço:</strong> <span id="doc-serv" class="font-bold text-slate-800">---</span></p>
+                        </div>
+                        <div class="mt-6 text-center pt-4 border-t border-dashed border-slate-200">
+                            <span id="badge-sign" class="inline-block bg-slate-100 text-slate-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Aguardando Assinatura</span>
+                        </div>
+                    </div>
+                    <!-- Card Sucesso OS -->
+                    <div id="panel-os" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-6 shadow-sm text-center">
+                        <i class="fa-solid fa-circle-check text-emerald-500 text-3xl mb-2"></i>
+                        <h4 class="font-bold text-emerald-800 mb-1">Ordem de Serviço Gerada</h4>
+                        <p id="lbl-os" class="text-2xl font-mono font-bold text-slate-800 mb-4">OS-2026/0000</p>
+                        <button onclick="goToDashboard()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg text-sm transition-colors">Acessar Painel do Facilitador</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 3: DASHBOARD DO FACILITADOR           -->
+        <!-- ========================================== -->
+        <section id="view-dash" class="view-section h-full overflow-hidden">
+            <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col flex-none">
+                <div class="p-6 border-b border-slate-800">
+                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-4">Sessão Ativa</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold shadow-md" id="fac-avatar-txt">J</div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold text-white doc-fac">João Silva</span>
+                            <span class="text-[10px] text-blue-400 doc-crdd">CRDD-DF 0154</span>
+                        </div>
+                    </div>
+                </div>
+                <nav class="flex-1 p-4 space-y-2">
+                    <div class="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-blue-600 text-white font-medium text-sm shadow-md cursor-pointer">
+                        <i class="fa-solid fa-list-check"></i> Fila de Auditoria <span class="ml-auto bg-white text-blue-600 text-[10px] px-2 py-0.5 rounded-full font-bold">1</span>
+                    </div>
+                    <div class="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-slate-800 cursor-not-allowed opacity-50 text-sm font-medium transition-colors">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Histórico
+                    </div>
+                </nav>
+            </aside>
+            <div class="flex-1 flex flex-col bg-[#f8fafc] overflow-hidden">
+                <div class="p-8 pb-4">
+                    <h2 class="text-2xl font-bold text-slate-800">Ordens de Serviço Pendentes</h2>
+                    <p class="text-sm text-slate-500 mt-1">Contratos processados via Portal do Cidadão aguardando auditoria técnica.</p>
+                </div>
+                <div class="p-8 flex-1 overflow-y-auto custom-scrollbar">
+                    <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold text-xs">
+                                <tr>
+                                    <th class="px-6 py-4 uppercase">Nº Ordem</th>
+                                    <th class="px-6 py-4 uppercase">Titular</th>
+                                    <th class="px-6 py-4 uppercase">Serviço ANAC</th>
+                                    <th class="px-6 py-4 uppercase">Vínculo</th>
+                                    <th class="px-6 py-4 text-center uppercase">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="hover:bg-blue-50/30 transition-colors">
+                                    <td class="px-6 py-5 font-mono font-bold text-slate-800" id="td-os">---</td>
+                                    <td class="px-6 py-5 font-semibold text-slate-700" id="td-cli">---</td>
+                                    <td class="px-6 py-5 text-blue-600 font-bold" id="td-serv">---</td>
+                                    <td class="px-6 py-5">
+                                        <span class="bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded text-[10px] font-bold border border-emerald-200"><i class="fa-solid fa-shield-check mr-1"></i> Procuração Ouro</span>
+                                    </td>
+                                    <td class="px-6 py-5 text-center">
+                                        <button onclick="openMotor()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-2 px-4 rounded-lg text-xs transition-colors shadow-sm">Abrir Motor</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 4: MOTOR DE AUDITORIA (OS 10 SERVIÇOS) -->
+        <!-- ========================================== -->
+        <section id="view-motor" class="view-section h-full flex gap-6 p-6 bg-[#f8fafc] overflow-hidden">
+            <!-- Coluna Esquerda: Formulário -->
+            <div class="w-7/12 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col overflow-hidden relative">
+                <div class="p-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-microchip text-blue-600"></i> <span id="motor-title">---</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-1">Auditando Dossiê de: <span id="motor-cli" class="font-bold text-blue-600">---</span></p>
+                    </div>
+                    <button onclick="switchView('view-dash')" class="text-xs text-slate-400 hover:text-slate-800 bg-slate-200 px-2.5 py-1.5 rounded-md transition-colors"><i class="fa-solid fa-arrow-left mr-1"></i> Voltar</button>
+                </div>
+                
+                <div id="motor-fields" class="p-6 overflow-y-auto custom-scrollbar flex-1 pb-28 space-y-5">
+                    <!-- HTML INJETADO AQUI DEPENDENDO DO SERVIÇO -->
+                </div>
+                
+                <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-200 bg-white shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+                    <button onclick="runAudit()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3.5 rounded-xl shadow-md transition duration-200 flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-bolt text-amber-400"></i> Executar Validação (API ANAC) e Transmitir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Console (Padrão ANAC 1) -->
+            <div class="w-5/12 bg-slate-900 rounded-xl border border-slate-700 shadow-xl flex flex-col overflow-hidden text-slate-300 relative">
+                <div class="p-4 border-b border-slate-700 bg-slate-800 flex justify-between items-center z-10">
+                    <h2 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-terminal text-blue-400"></i> Console de Compliance
+                    </h2>
+                    <span id="audit-badge" class="text-[10px] font-bold px-2 py-1 rounded bg-slate-700 border border-slate-600">STAND-BY</span>
+                </div>
+                
+                <div id="audit-console" class="p-5 overflow-y-auto custom-scrollbar flex-1 font-mono text-[11px] leading-relaxed space-y-2 bg-[#0f172a]">
+                    <div class="text-slate-500">
+                        <p>> BOOT SISTEMA ESPELHO v2.6</p>
+                        <p>> VINCULO LEGAL: OK (Gov.br Ouro)</p>
+                        <p>> Aguardando inserção de dados do Despachante...</p>
+                        <p class="mt-2 border-t border-slate-800 pt-2"></p>
+                    </div>
+                </div>
+
+                <!-- Tela de Sucesso Final -->
+                <div id="success-panel" class="hidden absolute inset-0 bg-emerald-900/95 backdrop-blur-md z-20 flex flex-col items-center justify-center p-8 text-center">
+                    <div class="w-16 h-16 bg-emerald-500 text-white rounded-full flex items-center justify-center text-3xl mb-4 shadow-[0_0_20px_rgba(16,185,129,0.6)]">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-2xl mb-2">Canal Verde! Processo Injetado.</h3>
+                    <p class="text-emerald-200 text-sm mb-6">Auditoria concluída. Zero divergências técnicas ou jurídicas.</p>
+                    
+                    <div class="w-full bg-black/30 border border-emerald-500/50 p-5 rounded-xl text-left shadow-inner">
+                        <p class="text-[10px] text-emerald-400 font-bold uppercase tracking-widest mb-1">Nº Protocolo SACI/SEI (ANAC)</p>
+                        <p id="final-protocol" class="text-2xl text-white font-mono font-bold tracking-tight">2026.00000-ANAC</p>
+                    </div>
+                    <button onclick="location.reload()" class="mt-8 text-emerald-300 underline text-xs hover:text-white">Finalizar e Voltar</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // BASE DE DADOS DOS 10 SERVIÇOS
+        const SERVICES_DB = {
+            '1': { name: 'Registro de Aeronave (RAB)', price: 'R$ 6.500,00' },
+            '2': { name: 'Concessão Piloto Privado (PPA)', price: 'R$ 1.500,00' },
+            '3': { name: 'Habilitação de Mecânico (MMA)', price: 'R$ 2.000,00' },
+            '4': { name: 'Concessão Piloto Comercial (PCA)', price: 'R$ 3.000,00' },
+            '5': { name: 'Revalidação Anual de Licença', price: 'R$ 800,00' },
+            '6': { name: 'Autorização Drone Comercial', price: 'R$ 700,00' },
+            '7': { name: 'Certificação Oficina (145)', price: 'R$ 25.000,00' },
+            '8': { name: 'Transferência de Propriedade', price: 'R$ 12.000,00' },
+            '9': { name: 'Certificação Táxi Aéreo (135)', price: 'R$ 45.000,00' },
+            '10': { name: 'Piloto de Linha Aérea (PLA)', price: 'R$ 6.000,00' }
+        };
+
+        let state = {
+            fac: { name: '', crdd: '' },
+            cli: { name: '', os: '', sId: '1' }
+        };
+
+        // FUNÇÃO DE NAVEGAÇÃO ENTRE TELAS
+        function switchView(id) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            
+            // Ajuste do Header
+            const role = document.getElementById('role-label');
+            const badge = document.getElementById('badge-context');
+            if(id === 'view-vitrine' || id === 'view-contract') {
+                role.innerText = 'Portal do Cidadão';
+                document.getElementById('top-name').innerText = 'Acesso Público';
+                document.getElementById('top-crdd').innerText = 'Gov.br';
+                badge.className = "text-sm font-medium bg-slate-100 text-slate-600 px-3 py-1 rounded-full border border-slate-200 flex items-center";
+            } else {
+                role.innerText = 'Sistema Espelho';
+                document.getElementById('top-name').innerText = state.fac.name;
+                document.getElementById('top-crdd').innerText = state.fac.crdd;
+                badge.className = "text-sm font-medium bg-blue-100 text-blue-700 px-3 py-1 rounded-full border border-blue-200 flex items-center";
+            }
+        }
+
+        // VITRINE -> CONTRATO
+        function selectFacilitador(name, crdd) {
+            state.fac = { name, crdd };
+            document.querySelectorAll('.doc-fac').forEach(el => el.innerText = name);
+            document.getElementById('fac-avatar-txt').innerText = name.charAt(0);
+            updateContract();
+            switchView('view-contract');
+        }
+
+        function updateContract() {
+            state.cli.sId = document.getElementById('sel-service').value;
+            const s = SERVICES_DB[state.cli.sId];
+            document.getElementById('lbl-price').innerText = s.price;
+            document.getElementById('doc-cli').innerText = document.getElementById('ipt-client').value;
+            document.getElementById('doc-serv').innerText = s.name;
+        }
+
+        // ASSINATURA E GERAÇÃO DA OS
+        function signGovBr() {
+            document.getElementById('loader-sign').classList.remove('hidden');
+            setTimeout(() => {
+                state.cli.name = document.getElementById('ipt-client').value;
+                state.cli.os = 'OS-2026/' + Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('doc-cli').innerText = state.cli.name;
+                document.getElementById('lbl-os').innerText = state.cli.os;
+                
+                const badge = document.getElementById('badge-sign');
+                badge.innerText = 'Assinado ICP-Brasil (Ouro)';
+                badge.className = "inline-block bg-emerald-100 text-emerald-700 text-[10px] font-bold px-3 py-1 rounded-full uppercase border border-emerald-200";
+                
+                document.getElementById('loader-sign').classList.add('hidden');
+                document.getElementById('panel-os').classList.remove('hidden');
+            }, 2000);
+        }
+
+        // IR PARA DASHBOARD
+        function goToDashboard() {
+            document.querySelectorAll('.doc-crdd').forEach(el => el.innerText = state.fac.crdd);
+            document.getElementById('td-os').innerText = state.cli.os;
+            document.getElementById('td-cli').innerText = state.cli.name;
+            document.getElementById('td-serv').innerText = SERVICES_DB[state.cli.sId].name;
+            switchView('view-dash');
+        }
+
+        // INJETAR HTML ESPECÍFICO DOS 10 MOTORES
+        function openMotor() {
+            const container = document.getElementById('motor-fields');
+            document.getElementById('motor-title').innerText = SERVICES_DB[state.cli.sId].name;
+            document.getElementById('motor-cli').innerText = state.cli.name;
+            
+            let html = '';
+            const id = state.cli.sId;
+
+            // HTML PADRÃO REPLICANDO O ESTILO DA ANAC 1 (rounded-md, border, text-sm)
+            if(id === '1') { // RAB
+                html = `
+                    <div class="grid grid-cols-2 gap-6 p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                        <div><label class="block text-xs font-semibold text-slate-700 mb-1 uppercase tracking-wider">Matrícula Aeronave</label><input type="text" id="f-1" value="PT-XYZ" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500 font-mono uppercase text-blue-700 font-bold"></div>
+                        <div><label class="block text-xs font-semibold text-slate-700 mb-1 uppercase tracking-wider">Seguro RETA (API SUSEP)</label><select id="f-2" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500 font-bold text-slate-700"><option value="ok">Válido (Cobre Matrícula)</option><option value="err">Erro: Matrícula Divergente</option></select></div>
+                    </div>
+                    <div><label class="block text-sm font-semibold text-slate-700 mb-1">Categoria Operacional (Res. 739/2024)</label><select id="f-3" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="91">RBAC 91 (Privado)</option><option value="135">RBAC 135 (Táxi Aéreo)</option></select></div>
+                    <div><label class="block text-sm font-semibold text-slate-700 mb-1">Finalidade Remunerada</label><select id="f-4" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="Não">Não (Uso Privativo)</option><option value="Sim">Sim (Comercial)</option></select></div>
+                `;
+            } else if(id === '2') { // PPA
+                html = `
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Horas Totais (OCR)</label><input type="number" id="f-1" value="45" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Horas Solo (PIC)</label><input type="number" id="f-2" value="12" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"></div>
+                    </div>
+                    <div class="mt-4"><label class="block text-sm font-semibold text-slate-700 mb-1">CMA Classe II (API CREMEC)</label><select id="f-3" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500 font-bold"><option value="ok">Válido e Ativo</option><option value="err">Vencido / Suspenso</option></select></div>
+                `;
+            } else if(id === '3') { // MMA
+                html = `
+                    <div><label class="block text-sm font-semibold text-slate-700 mb-1">Curso Homologado ANAC</label><select id="f-1" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Conforme</option><option value="err">Escola Suspensa</option></select></div>
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">CCT Teórico</label><select id="f-2" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Aprovado</option><option value="err">Reprovado</option></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Experiência Prática</label><select id="f-3" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Documentada</option><option value="err">Insuficiente</option></select></div>
+                    </div>
+                `;
+            } else if(id === '4') { // PCA
+                html = `
+                    <div><label class="block text-sm font-semibold text-slate-700 mb-1">Horas Totais Comerciais (Mín. 200h)</label><input type="number" id="f-1" value="215" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500 text-blue-700 font-bold font-mono"></div>
+                    <div class="mt-4"><label class="block text-sm font-semibold text-slate-700 mb-1">Inglês OACI</label><select id="f-2" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Nível 4 ou Superior</option><option value="err">Nível 3 / Expirado</option></select></div>
+                `;
+            } else if(id === '5') { // REVALIDAÇÃO
+                html = `
+                    <div class="p-4 bg-blue-50 border border-blue-100 rounded-lg flex items-center gap-4">
+                        <i class="fa-solid fa-notes-medical text-blue-600 text-2xl"></i>
+                        <div class="flex-1"><label class="block text-sm font-semibold text-blue-800 mb-1">Regra de Vencimento CMA (30 Dias)</label><select id="f-1" class="w-full text-sm border-blue-300 rounded-md shadow-sm border p-2 font-bold text-blue-900 bg-white"><option value="ok">CMA Seguro (> 60 dias de folga)</option><option value="fail">Crítico: Vence em < 30 dias</option></select></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Horas Recentes (6m)</label><input type="number" id="f-2" value="10" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Pousos Recentes</label><input type="number" id="f-3" value="8" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"></div>
+                    </div>
+                `;
+            } else if(id === '6') { // DRONES
+                html = `
+                    <div class="grid grid-cols-2 gap-4"><div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-1">Seguro RETA Apólice</label><select id="f-1" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Ativa / Vinculada</option><option value="err">Inválida</option></select></div></div>
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">CNAE (Receita)</label><select id="f-2" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Serviço Aéreo</option><option value="err">Divergente</option></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Altitude (Plano Voo)</label><input type="number" id="f-3" value="100" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"></div>
+                    </div>
+                `;
+            } else if(id === '7') { // OFICINA
+                html = `
+                    <div><label class="block text-sm font-semibold text-slate-700 mb-1">Auditoria MOO/MCQ</label><select id="f-1" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500 font-bold"><option value="ok">Template ANAC Conforme</option><option value="err">Divergência / Faltam Capítulos</option></select></div>
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Lista LCT (Técnicos)</label><select id="f-2" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Licenças Ativas</option><option value="err">Mecânico Vencido</option></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Planta do Hangar</label><select id="f-3" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Emergência Aprovada</option><option value="err">Planta Reprovada</option></select></div>
+                    </div>
+                `;
+            } else if(id === '8') { // TRANSFERÊNCIA
+                html = `
+                    <div class="grid grid-cols-2 gap-4 p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Busca Penhoras (TJ)</label><select id="f-1" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500 font-bold"><option value="ok">Nada Consta</option><option value="err">Penhora Localizada</option></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Dívida Ativa (PGFN)</label><select id="f-2" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Regular</option><option value="err">Inadimplente</option></select></div>
+                    </div>
+                    <div class="mt-4"><label class="block text-sm font-semibold text-slate-700 mb-1">Comprovativo Tributário (ITBI/DUT)</label><select id="f-3" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Compensado na SEFAZ</option><option value="err">Pagamento Pendente</option></select></div>
+                `;
+            } else if(id === '9') { // TÁXI AÉREO
+                html = `
+                    <div><label class="block text-sm font-semibold text-slate-700 mb-1">Status Manutenção Frota (API RAB)</label><select id="f-1" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500 font-bold text-blue-700"><option value="ok">Todas as Inspeções em Dia</option><option value="err">Aeronave com Fase Vencida</option></select></div>
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Auditoria OpsSpec</label><select id="f-2" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Conforme</option><option value="err">Falta Checklist</option></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Seguro RETA Global</label><select id="f-3" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Cobre Frota</option><option value="err">Falta Aeronave</option></select></div>
+                    </div>
+                `;
+            } else if(id === '10') { // PLA
+                html = `
+                    <div><label class="block text-sm font-semibold text-slate-700 mb-1">Experiência Total PLA (Mín. 1500h)</label><input type="number" id="f-1" value="1520" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500 font-mono font-bold text-blue-700 text-lg"></div>
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Inglês OACI</label><select id="f-2" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500 font-bold"><option value="6">Nível 6 (Expert)</option><option value="4">Nível 4 ou 5 (Reprovado)</option></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Check Tipo</label><select id="f-3" class="w-full text-sm border-slate-300 rounded-md shadow-sm border p-2 focus:ring-blue-500"><option value="ok">Ativo B737/A320</option><option value="err">Vencido</option></select></div>
+                    </div>
+                `;
+            }
+
+            // AR Comum a todos
+            container.innerHTML = html + `
+                <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-slate-800 text-sm mb-2 flex items-center gap-2"><i class="fa-solid fa-stamp text-blue-600"></i> Anotação de Responsabilidade (AR)</h3>
+                    <div class="flex gap-2">
+                        <button onclick="genAR()" id="btn-ar" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-2 px-4 rounded shadow transition-colors">Gerar AR</button>
+                        <input type="text" id="ipt-ar" readonly class="flex-1 text-sm border-slate-300 rounded shadow-sm border p-2 bg-slate-100 font-mono text-center font-bold text-slate-600" placeholder="Aguardando geração...">
+                    </div>
+                </div>
+            `;
+            
+            switchView('view-motor');
+        }
+
+        function genAR() {
+            const btn = document.getElementById('btn-ar');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+            setTimeout(() => {
+                document.getElementById('ipt-ar').value = 'AR-2026/' + Math.floor(10000 + Math.random() * 90000);
+                document.getElementById('ipt-ar').classList.replace('text-slate-600', 'text-blue-700');
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Selada';
+                btn.classList.replace('bg-blue-600', 'bg-emerald-600');
+                btn.classList.remove('hover:bg-blue-700');
+                btn.disabled = true;
+            }, 600);
+        }
+
+        // EXECUÇÃO DA AUDITORIA (LÓGICA DOS 10 SERVIÇOS)
+        function runAudit() {
+            if(!document.getElementById('ipt-ar').value) { alert("Operação Bloqueada: Gere e anexe a AR para prosseguir."); return; }
+            
+            const console = document.getElementById('audit-console');
+            const badge = document.getElementById('audit-badge');
+            
+            badge.innerText = "AUDITANDO...";
+            badge.className = "text-[10px] font-bold px-2 py-1 rounded bg-blue-600 text-white shadow-[0_0_10px_rgba(37,99,235,0.5)]";
+            console.innerHTML = `<div class="flex items-center text-blue-400 mb-4 bg-blue-900/20 p-3 rounded border border-blue-800/30"><div class="loader mr-3"></div><span>Executando Validação OCR e Cruzamento API...</span></div>`;
+
+            setTimeout(() => {
+                console.innerHTML = '';
+                let logs = [];
+                let isError = false;
+                const id = state.cli.sId;
+
+                // REGRAS DE BLOQUEIO FÍSICO (HARD BLOCK)
+                if(id === '1') {
+                    if(document.getElementById('f-2').value === 'err') { logs.push("CRÍTICO [SUSEP]: Matrícula divergente na Apólice de Seguro."); isError = true; }
+                    if(document.getElementById('f-3').value === '91' && document.getElementById('f-4').value === 'Sim') { logs.push("CRÍTICO [Regulação]: RBAC 91 proíbe transporte remunerado."); isError = true; }
+                } else if(id === '2') {
+                    if(parseInt(document.getElementById('f-1').value) < 40) { logs.push("CRÍTICO [Logbook]: Horas Totais insuficientes para concessão PPA (<40h)."); isError = true; }
+                    if(document.getElementById('f-3').value === 'err') { logs.push("CRÍTICO [CREMEC]: CMA Classe II vencido ou com restrições."); isError = true; }
+                } else if(id === '3') {
+                    if(document.getElementById('f-1').value === 'err' || document.getElementById('f-2').value === 'err' || document.getElementById('f-3').value === 'err') { logs.push("CRÍTICO [Aeronauta]: Requisitos para emissão de licença MMA não preenchidos."); isError = true; }
+                } else if(id === '4') {
+                    if(parseInt(document.getElementById('f-1').value) < 200) { logs.push("CRÍTICO [Logbook]: Experiência comercial abaixo do mínimo (200h)."); isError = true; }
+                    if(document.getElementById('f-2').value === 'err') { logs.push("CRÍTICO [ICAO]: Nível de proficiência abaixo do requerido."); isError = true; }
+                } else if(id === '5') {
+                    if(document.getElementById('f-1').value === 'fail') { logs.push("CRÍTICO [CREMEC]: Regra 30 Dias - CMA expira em curto prazo. Devolução Evitada."); isError = true; }
+                } else if(id === '6') {
+                    if(document.getElementById('f-1').value === 'err') { logs.push("CRÍTICO [SUSEP]: Seguro RETA inválido para operação comercial de drones."); isError = true; }
+                    if(document.getElementById('f-2').value === 'err') { logs.push("CRÍTICO [Receita]: CNAE não autoriza serviço aéreo."); isError = true; }
+                    if(parseInt(document.getElementById('f-3').value) > 120) { logs.push("CRÍTICO [DECEA]: Altitude de plano de voo excede teto legal 120m."); isError = true; }
+                } else if(id === '7') {
+                    if(document.getElementById('f-1').value === 'err' || document.getElementById('f-2').value === 'err' || document.getElementById('f-3').value === 'err') { logs.push("CRÍTICO [Engenharia]: Divergência documental em manuais, plantas ou LCT identificada."); isError = true; }
+                } else if(id === '8') {
+                    if(document.getElementById('f-1').value === 'err') { logs.push("CRÍTICO [Justiça]: Penhora/Restrição judicial vinculada ao CPF. Bloqueio de venda."); isError = true; }
+                    if(document.getElementById('f-2').value === 'err') { logs.push("CRÍTICO [PGFN]: Vendedor em Dívida Ativa."); isError = true; }
+                    if(document.getElementById('f-3').value === 'err') { logs.push("CRÍTICO [SEFAZ]: Tributo ITBI/DUT não pago."); isError = true; }
+                } else if(id === '9') {
+                    if(document.getElementById('f-1').value === 'err' || document.getElementById('f-2').value === 'err' || document.getElementById('f-3').value === 'err') { logs.push("CRÍTICO [GGOP/RAB]: Frota, Manuais ou Seguros em não-conformidade com a Subparte K."); isError = true; }
+                } else if(id === '10') {
+                    if(document.getElementById('f-2').value === '4') { logs.push("CRÍTICO [ICAO]: PLA requer obrigatoriamente Nível 6. Candidato reprovado."); isError = true; }
+                    if(document.getElementById('f-3').value === 'err') { logs.push("CRÍTICO [Logbook]: Check de tipo vencido."); isError = true; }
+                }
+
+                if(!isError) {
+                    console.innerHTML += `<div class="text-emerald-400 mb-2 border-b border-slate-800/50 pb-2"><i class="fa-solid fa-check mr-2 text-emerald-500"></i>OK [LEGAL]: Contrato e Procuração Validados via Gov.br.</div>`;
+                    console.innerHTML += `<div class="text-emerald-400 mb-2 border-b border-slate-800/50 pb-2"><i class="fa-solid fa-check mr-2 text-emerald-500"></i>OK [TÉCNICO]: Parâmetros RBAC Homologados sem divergência.</div>`;
+                    console.innerHTML += `<div class="text-emerald-400 mb-2 border-b border-slate-800/50 pb-2"><i class="fa-solid fa-check mr-2 text-emerald-500"></i>OK [SISTEMA]: AR ${document.getElementById('ipt-ar').value} vinculada.</div>`;
+                    
+                    badge.className = "text-[10px] font-bold px-2 py-1 rounded bg-emerald-950 text-emerald-400 border border-emerald-800";
+                    badge.innerText = "DADOS HOMOLOGADOS";
+                    
+                    setTimeout(() => {
+                        const numA = Math.floor(10000 + Math.random() * 90000);
+                        document.getElementById('final-protocol').innerText = `2026.${numA}-ANAC`;
+                        document.getElementById('success-panel').classList.remove('hidden');
+                    }, 1200);
+                } else {
+                    logs.forEach(e => {
+                        console.innerHTML += `<div class="text-red-400 bg-red-950/40 p-3 rounded border border-red-800/50 mb-2 shadow-sm"><i class="fa-solid fa-xmark mr-2 text-red-500"></i>${e}</div>`;
+                    });
+                    console.innerHTML += `
+                        <div class="mt-4 pt-4 border-t border-red-900/50 text-red-500 font-bold flex flex-col bg-red-950/20 p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <i class="fa-solid fa-ban text-3xl mr-3"></i>
+                                <div><span class="block text-lg">PROTOCOLO INTERCEPTADO</span><span class="text-xs text-red-400 font-normal">Processo vetado pelo Sistema Espelho para evitar devolução pela ANAC.</span></div>
+                            </div>
+                        </div>
+                    `;
+                    badge.className = "text-[10px] font-bold px-2 py-1 rounded bg-red-950 text-red-400 border border-red-800";
+                    badge.innerText = "FRAUDE / ERRO DETECTADO";
+                }
+            }, 2500);
+        }
+
+        // INIT
+        updateContract();
+    </script>
+</body>
+</html>
